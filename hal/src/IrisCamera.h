@@ -19,7 +19,7 @@
 #include <camera/NdkCaptureRequest.h>
 #include <media/NdkImageReader.h>
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 struct Frame {
     std::vector<uint8_t> y;  // luma plane, tightly packed width x height
@@ -33,7 +33,7 @@ struct Frame {
 };
 
 // Iris camera client over the vendor camera2 NDK (libcamera2ndk_vendor), which talks to
-// cameraserver through the stable AIDL android.frameworks.cameraservice.service. The cityman
+// cameraserver through the stable AIDL android.frameworks.cameraservice.service. The talkman
 // camera HAL advertises the iris camera with the SYSTEM_CAMERA capability, so cameraserver hides
 // it from apps and shows it to vendor clients such as this HAL.
 //
@@ -115,4 +115,4 @@ class IrisCamera {
     std::atomic<int64_t> mLastStartNs{0};
 };
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

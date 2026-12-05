@@ -12,7 +12,7 @@
 #include <thread>
 #include <vector>
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 // One lit interval of the IR LED, CLOCK_BOOTTIME (the clock of the camera timestamps on msm8994).
 // The times are the moments the sysfs writes returned, not the requested ones.
@@ -100,4 +100,4 @@ class IrLed {
 int64_t boottimeNs();
 void setCameraClockRealtime(bool realtime);
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

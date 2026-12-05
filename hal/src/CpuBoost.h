@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <mutex>
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 // Big cores for the iris analysis during an enroll/authenticate operation, always undone:
 // - the calling thread is pinned to the A57 cluster (cpu4-7) when one of them is online;
@@ -47,4 +47,4 @@ class ScopedCpuBoost {
     CpuBoost& mBoost;
 };
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

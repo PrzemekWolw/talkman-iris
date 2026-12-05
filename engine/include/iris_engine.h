@@ -1,5 +1,5 @@
 /*
- * cityman-iris engine: iris segmentation, encoding and matching.
+ * talkman-iris engine: iris segmentation, encoding and matching.
  *
  * Small, stable C API. All objects are opaque and owned by the caller:
  *   - every iris_engine created with iris_engine_create() is released with iris_engine_destroy();
@@ -13,8 +13,8 @@
  * Scores are fractional Hamming distances in [0, 1]: lower means more similar; unrelated irises
  * score around 0.45-0.5.
  */
-#ifndef CITYMAN_IRIS_ENGINE_H
-#define CITYMAN_IRIS_ENGINE_H
+#ifndef TALKMAN_IRIS_ENGINE_H
+#define TALKMAN_IRIS_ENGINE_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -256,4 +256,4 @@ IRIS_API double iris_binomial_far(double threshold, double degrees_of_freedom);
 }
 #endif
 
-#endif /* CITYMAN_IRIS_ENGINE_H */
+#endif /* TALKMAN_IRIS_ENGINE_H */

@@ -11,7 +11,7 @@
 #include "IrisCamera.h"
 #include "Preview.h"
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 // Draws the enrollment preview into the Surface that Settings hands over
 // (FaceEnrollOptions.surfacePreview). Rendering runs on its own thread with a one-frame slot:
@@ -34,4 +34,4 @@ class PreviewSink {
     std::shared_ptr<State> mState;
 };
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

@@ -9,11 +9,11 @@
 #include <string>
 #include <vector>
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 // AES-256-GCM sealing with a per-device random key kept in /data/vendor/iris/seal.key.
 //
-// There is no usable TEE on cityman (IRIS-CITYMAN-2026-11-06.md section 5.2), so the key is only
+// There is no usable TEE on talkman (IRIS-TALKMAN-2026-11-06.md section 5.2), so the key is only
 // protected by DAC (0600 system) and SELinux (face_vendor_data_file), like the templates
 // themselves. What sealing adds: integrity (a modified or swapped file is rejected), binding to
 // user and enrollment id (AAD), and templates that are useless when copied off the device
@@ -80,4 +80,4 @@ class TemplateStore {
 std::vector<uint8_t> encodeEnrollment(const Enrollment& e);
 bool decodeEnrollment(const std::vector<uint8_t>& data, Enrollment* e);
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

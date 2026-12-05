@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 giannoccarol
  * SPDX-License-Identifier: Apache-2.0
  */
-#define LOG_TAG "cityman.iris.face"
+#define LOG_TAG "talkman.iris.face"
 
 #include "Face.h"
 
@@ -19,7 +19,7 @@
 
 namespace aidl::android::hardware::biometrics::face {
 
-using namespace ::cityman::iris;
+using namespace ::talkman::iris;
 
 namespace {
 
@@ -74,7 +74,7 @@ Face::~Face() {
 ndk::ScopedAStatus Face::getSensorProps(std::vector<SensorProps>* out) {
     common::ComponentInfo hw;
     hw.componentId = "irisSensor";
-    hw.hardwareVersion = "msft/cityman/ck71ir";  // Toshiba 0x0861 + PMI8994 flash IR emitter
+    hw.hardwareVersion = "msft/talkman/ck71ir";  // Toshiba 0x0861 + PMI8994 flash IR emitter
     hw.firmwareVersion = "";
     hw.serialNumber = "";
     hw.softwareVersion = "";
@@ -83,7 +83,7 @@ ndk::ScopedAStatus Face::getSensorProps(std::vector<SensorProps>* out) {
     sw.hardwareVersion = "";
     sw.firmwareVersion = "";
     sw.serialNumber = "";
-    sw.softwareVersion = ::android::base::StringPrintf("cityman-iris engine %d, template %d",
+    sw.softwareVersion = ::android::base::StringPrintf("talkman-iris engine %d, template %d",
                                                      iris_engine_api_version(),
                                                      IRIS_TEMPLATE_FORMAT_VERSION);
 
@@ -124,7 +124,7 @@ ndk::ScopedAStatus Face::createSession(int32_t sensorId, int32_t userId,
 binder_status_t Face::dump(int fd, const char**, uint32_t) {
     std::vector<SensorProps> props;
     getSensorProps(&props);
-    std::string out = "cityman iris face HAL\n";
+    std::string out = "talkman iris face HAL\n";
     for (const auto& p : props) out += p.toString() + "\n";
     out += mCtx.led->toString();
     {

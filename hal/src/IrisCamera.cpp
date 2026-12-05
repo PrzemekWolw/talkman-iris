@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 giannoccarol
  * SPDX-License-Identifier: Apache-2.0
  */
-#define LOG_TAG "cityman.iris.camera"
+#define LOG_TAG "talkman.iris.camera"
 
 #include "IrisCamera.h"
 #include "IrLed.h"
@@ -18,7 +18,7 @@
 
 #include "Config.h"
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 namespace {
 
@@ -402,4 +402,4 @@ void IrisCamera::onSessionClosed(void*, ACameraCaptureSession*) {}
 void IrisCamera::onSessionReady(void*, ACameraCaptureSession*) {}
 void IrisCamera::onSessionActive(void*, ACameraCaptureSession*) {}
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

@@ -15,7 +15,7 @@
 #include "iris_engine.h"
 #include "iris_internal.h"
 
-using namespace citymaniris;
+using namespace talkmaniris;
 
 static int g_fail = 0, g_pass = 0;
 #define CHECK(cond)                                                          \
@@ -302,7 +302,7 @@ void test_phantom(const iris_engine *e) {
         iris_quality q{};
         q.struct_size = sizeof(q);
         ExtractDebug d;
-        iris_status st = citymaniris::extract(*e, im, &t, &q, &d);
+        iris_status st = talkmaniris::extract(*e, im, &t, &q, &d);
         const float pe = std::hypot(q.pupil_x - cs.cx, q.pupil_y - cs.cy), ie = std::hypot(q.iris_x - cs.cx, q.iris_y - cs.cy);
         std::printf("  phantom rp %.0f ri %.0f: %s, pupil err %.2f px r %.2f, iris err %.2f px r %.2f, glint %d, blur %.2f, lids %.2f, usable %.2f\n",
                     double(cs.rp), double(cs.ri), iris_status_string(st), double(pe), double(q.pupil_r), double(ie),

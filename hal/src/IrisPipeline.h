@@ -15,7 +15,7 @@
 #include "Timing.h"
 #include "iris_engine.h"
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 struct TemplateDeleter {
     void operator()(iris_template* t) const { iris_template_destroy(t); }
@@ -106,4 +106,4 @@ class IrisCapture {
 // Last exposure / current that gave a well exposed eye, reused at the next operation.
 void rememberGoodSettings(int exposureUs, int iso, int ledMa);
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

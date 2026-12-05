@@ -1,12 +1,12 @@
-// cityman iris face HAL: android.hardware.biometrics.face V4 (IFace/default) backed by the
-// Lumia 950 XL iris camera, the PMI8994 IR emitter and libcitymaniris_engine.
+// talkman iris face HAL: android.hardware.biometrics.face V4 (IFace/default) backed by the
+// Lumia 950 XL iris camera, the PMI8994 IR emitter and libtalkmaniris_engine.
 
 cc_binary {
-    name: "android.hardware.biometrics.face-service.cityman",
+    name: "android.hardware.biometrics.face-service.talkman",
     vendor: true,
     relative_install_path: "hw",
-    init_rc: ["android.hardware.biometrics.face-service.cityman.rc"],
-    vintf_fragments: ["android.hardware.biometrics.face-service.cityman.xml"],
+    init_rc: ["android.hardware.biometrics.face-service.talkman.rc"],
+    vintf_fragments: ["android.hardware.biometrics.face-service.talkman.xml"],
     srcs: [
         "src/CpuBoost.cpp",
         "src/Face.cpp",
@@ -31,7 +31,7 @@ cc_binary {
         "libbase",
         "libbinder_ndk",
         "libcamera2ndk_vendor",
-        "libcitymaniris_engine",
+        "libtalkmaniris_engine",
         "libcrypto",
         "liblog",
         "libmediandk",

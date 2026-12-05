@@ -48,7 +48,7 @@ Feed a frame to the engine:
 iris_cli extract frame_0.raw16 --raw16 1920 1088 10 --debug dbg.pgm -o eye.tpl
 ```
 
-## Measured on the phone (6 Nov 2026, test kernel `test/cityman-iris`)
+## Measured on the phone (6 Nov 2026, test kernel `test/talkman-iris`)
 
 - RAW16 1920x1088 and YUV 1920x1080 in the same session; a 3-frame burst takes about 1-1.7 s
   with the LED on.

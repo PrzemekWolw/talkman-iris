@@ -20,7 +20,7 @@
 #define IRIS_CATCH_ALL else {}
 #endif
 
-using namespace citymaniris;
+using namespace talkmaniris;
 
 namespace {
 
@@ -95,7 +95,7 @@ size_t serialized_size(const iris_template &t) {
 
 }  // namespace
 
-namespace citymaniris {
+namespace talkmaniris {
 
 iris_status extract(const iris_engine &eng, const iris_image &img, iris_template **out, iris_quality *q,
                     ExtractDebug *dbg) {
@@ -243,7 +243,7 @@ iris_status extract(const iris_engine &eng, Scratch &sc, const iris_image &img, 
     return best_st;
 }
 
-}  // namespace citymaniris
+}  // namespace talkmaniris
 
 extern "C" {
 
@@ -354,7 +354,7 @@ iris_status iris_extract_image(const iris_engine *e, const iris_image *img, iris
         q->struct_size = sizeof(iris_quality);
     }
     iris_status st = IRIS_E_INTERNAL;
-    IRIS_TRY { st = citymaniris::extract(*e, *img, out, q, nullptr); }
+    IRIS_TRY { st = talkmaniris::extract(*e, *img, out, q, nullptr); }
     IRIS_CATCH_ALL
     if (q) {
         q->status = st;
@@ -390,10 +390,10 @@ iris_status iris_extract_ex(const iris_engine *e, iris_context *ctx, const iris_
     iris_status st = IRIS_E_INTERNAL;
     IRIS_TRY {
         if (ctx) {
-            st = citymaniris::extract(*e, ctx->scratch, *img, h.r > 0.f ? &h : nullptr, out, q, nullptr);
+            st = talkmaniris::extract(*e, ctx->scratch, *img, h.r > 0.f ? &h : nullptr, out, q, nullptr);
         } else {
             Scratch sc;
-            st = citymaniris::extract(*e, sc, *img, h.r > 0.f ? &h : nullptr, out, q, nullptr);
+            st = talkmaniris::extract(*e, sc, *img, h.r > 0.f ? &h : nullptr, out, q, nullptr);
         }
     }
     IRIS_CATCH_ALL

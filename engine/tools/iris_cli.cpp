@@ -26,7 +26,7 @@
 #include "iris_engine.h"
 #include "iris_internal.h"
 
-using namespace citymaniris;
+using namespace talkmaniris;
 
 namespace {
 
@@ -272,7 +272,7 @@ int cmd_extract(int argc, char **argv) {
     std::memset(&q, 0, sizeof(q));
     q.struct_size = sizeof(q);
     Scratch sc;
-    iris_status st = citymaniris::extract(*e, sc, img, hint.r > 0.f ? &hint : nullptr, &t, &q, &d);
+    iris_status st = talkmaniris::extract(*e, sc, img, hint.r > 0.f ? &hint : nullptr, &t, &q, &d);
     double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
     std::printf("status: %s (%d), %.1f ms\n", iris_status_string(st), int(st), ms);
     std::printf("exposure %.3f  eye %d  glint %d\n", double(q.exposure), q.eye_found, q.glint_found);

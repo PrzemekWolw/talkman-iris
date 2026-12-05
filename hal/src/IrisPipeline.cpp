@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 giannoccarol
  * SPDX-License-Identifier: Apache-2.0
  */
-#define LOG_TAG "cityman.iris.pipeline"
+#define LOG_TAG "talkman.iris.pipeline"
 
 #include "IrisPipeline.h"
 
@@ -25,7 +25,7 @@
 
 #include "Config.h"
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 using android::base::GetBoolProperty;
 using android::base::GetIntProperty;
@@ -376,4 +376,4 @@ void IrisCapture::dump(const Frame& f, const char* tag) {
     }
 }
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

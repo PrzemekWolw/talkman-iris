@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 giannoccarol
  * SPDX-License-Identifier: Apache-2.0
  */
-#define LOG_TAG "cityman.iris.led"
+#define LOG_TAG "talkman.iris.led"
 
 #include "IrLed.h"
 
@@ -25,7 +25,7 @@
 
 #include "Config.h"
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 namespace {
 constexpr int64_t kMs = 1000000LL;
@@ -310,4 +310,4 @@ std::string IrLed::toString() const {
     return os.str();
 }
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

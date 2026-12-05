@@ -8,7 +8,7 @@
 #include <cmath>
 #include <cstring>
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 namespace {
 
@@ -350,4 +350,4 @@ void PreviewRenderer::render(const PreviewInput& in, uint8_t* rgba, int stride) 
     }
 }
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

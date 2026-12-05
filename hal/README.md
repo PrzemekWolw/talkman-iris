@@ -1,7 +1,7 @@
-# cityman iris face HAL
+# talkman iris face HAL
 
-`android.hardware.biometrics.face-service.cityman` implements `android.hardware.biometrics.face`
-**V4** (`IFace/default`, NDK backend) for the Lumia 950 XL ("cityman"). Android has no iris
+`android.hardware.biometrics.face-service.talkman` implements `android.hardware.biometrics.face`
+**V4** (`IFace/default`, NDK backend) for the Lumia 950 XL ("talkman"). Android has no iris
 biometric interface any more, so the iris scanner is presented as a **weak (class 2) IR face
 sensor**: Settings offers "Face unlock", the lock screen uses it; it cannot unlock keystore keys
 (no payments, no banking apps).
@@ -11,13 +11,13 @@ sensor**: Settings offers "Face unlock", the lock screen uses it; it cannot unlo
 ```
 FaceService (system_server)
    |  IFace / ISession (binder)
-android.hardware.biometrics.face-service.cityman  (vendor, user system)
+android.hardware.biometrics.face-service.talkman  (vendor, user system)
    |- Session: one worker thread per session, operations queued, cancellable
    |- IrisCapture: frame-locked IR pulses + engine
    |     |- IrisCamera: camera2 NDK (libcamera2ndk_vendor) -> cameraserver -> camera HAL
    |     |      iris camera = SYSTEM_CAMERA (hidden from apps), YUV 1920x1080, manual exposure
    |     |- IrLed: led:torch_0 + led:torch_1 (same IR emitter, currents add up)
-   |     `- libcitymaniris_engine: segmentation, log-Gabor code, matching
+   |     `- libtalkmaniris_engine: segmentation, log-Gabor code, matching
    `- TemplateStore: /data/vendor_de/<user>/facedata, AES-256-GCM sealed
 ```
 
@@ -110,11 +110,11 @@ of `enroll`/`enrollWithContext` is not supported.
 
 ## Integration (device tree)
 
-- `PRODUCT_PACKAGES += android.hardware.biometrics.face-service.cityman` (pulls
-  `libcitymaniris_engine`, `libcamera2ndk_vendor` and the AIDL libraries).
-- `BOARD_VENDOR_SEPOLICY_DIRS += vendor/cityman-iris/hal/sepolicy` (or `BOARD_SEPOLICY_DIRS`). The
+- `PRODUCT_PACKAGES += android.hardware.biometrics.face-service.talkman` (pulls
+  `libtalkmaniris_engine`, `libcamera2ndk_vendor` and the AIDL libraries).
+- `BOARD_VENDOR_SEPOLICY_DIRS += vendor/talkman-iris/hal/sepolicy` (or `BOARD_SEPOLICY_DIRS`). The
   policy uses the device types `perfd`, `perfd_data_file` and `sysfs_devices_system_cpu`, and
-  `init.cityman.power.sh` must keep giving `cpu4/core_ctl/min_cpus` to `system`.
+  `init.talkman.power.sh` must keep giving `cpu4/core_ctl/min_cpus` to `system`.
 - `frameworks/native/data/etc/android.hardware.biometrics.face.xml` in
   `vendor/etc/permissions`, or FaceService does not start.
 - The camera HAL must list the iris camera with `SYSTEM_CAMERA` (or `ro.vendor.camera.mono_ids`
@@ -126,7 +126,7 @@ of `enroll`/`enrollWithContext` is not supported.
 
 ## Limits
 
-- Weak sensor: no TEE on cityman, so the templates are protected by DAC/SELinux and sealing only;
+- Weak sensor: no TEE on talkman, so the templates are protected by DAC/SELinux and sealing only;
   the HardwareAuthToken MAC is required to be present but cannot be verified (no shared HMAC key),
   and the success token is not MACed (keystore does not accept it).
 - Matching threshold and eye geometry are engine defaults, not yet calibrated on real eyes.
@@ -137,4 +137,4 @@ of `enroll`/`enrollWithContext` is not supported.
 - Structure of the service (worker thread per session, cancellation signal, registration) after the
   AOSP example face HAL, `hardware/interfaces/biometrics/face/aidl/default` (Apache-2.0).
 - LED levels and pulse lengths from the reverse engineering of the Windows Phone driver
-  `qccamflashtertiary8994.sys` (`IRIS-CITYMAN-2026-11-06.md` of the cityman bring-up).
+  `qccamflashtertiary8994.sys` (`IRIS-TALKMAN-2026-11-06.md` of the talkman bring-up).

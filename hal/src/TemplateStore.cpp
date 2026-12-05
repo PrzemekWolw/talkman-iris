@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 giannoccarol
  * SPDX-License-Identifier: Apache-2.0
  */
-#define LOG_TAG "cityman.iris.store"
+#define LOG_TAG "talkman.iris.store"
 
 #include "TemplateStore.h"
 
@@ -27,7 +27,7 @@
 
 #include "Config.h"
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 using android::base::StringPrintf;
 using android::base::unique_fd;
@@ -203,7 +203,7 @@ std::string TemplateStore::pathFor(int32_t id) const {
 }
 
 std::string TemplateStore::aadFor(const char* kind, int32_t id) const {
-    return StringPrintf("cityman-iris|%s|v1|user=%d|id=%d", kind, mUserId, id);
+    return StringPrintf("talkman-iris|%s|v1|user=%d|id=%d", kind, mUserId, id);
 }
 
 bool TemplateStore::writeAtomic(const std::string& path, const std::vector<uint8_t>& data) const {
@@ -323,4 +323,4 @@ bool TemplateStore::saveState(const UserState& s) {
     return writeAtomic(mDir + "/iris-state.bin", sealed);
 }
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

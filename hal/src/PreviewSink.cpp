@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 giannoccarol
  * SPDX-License-Identifier: Apache-2.0
  */
-#define LOG_TAG "cityman.iris.preview"
+#define LOG_TAG "talkman.iris.preview"
 
 #include "PreviewSink.h"
 
@@ -15,7 +15,7 @@
 #include <android-base/logging.h>
 #include <android/hardware_buffer.h>
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 namespace {
 constexpr int kDefaultSize = 720;  // when the window does not report a size
@@ -131,4 +131,4 @@ void PreviewSink::submit(const Frame& lit, const PreviewEye eyes[2], int rotatio
     mState->cond.notify_all();
 }
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

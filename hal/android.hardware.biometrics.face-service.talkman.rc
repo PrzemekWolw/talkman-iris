@@ -1,4 +1,4 @@
-# cityman iris face HAL. The IR emitter is fed by both PMI8994 torch channels (their currents
+# talkman iris face HAL. The IR emitter is fed by both PMI8994 torch channels (their currents
 # add up); only this service may drive them.
 on post-fs
     chown system system /sys/class/leds/led:torch_0/brightness
@@ -11,7 +11,7 @@ on post-fs
 on post-fs-data
     mkdir /data/vendor/iris 0700 system system
 
-service vendor.face-cityman /vendor/bin/hw/android.hardware.biometrics.face-service.cityman
+service vendor.face-talkman /vendor/bin/hw/android.hardware.biometrics.face-service.talkman
     class hal
     user system
     group system camera

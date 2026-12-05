@@ -14,7 +14,7 @@
 
 #include "iris_internal.h"
 
-namespace citymaniris {
+namespace talkmaniris {
 
 namespace {
 constexpr float k2Pi = 6.28318530717959f;
@@ -290,4 +290,4 @@ PairScore compare_codes(const iris_engine &eng, const Code &a, const Code &b) {
     return best;
 }
 
-}  // namespace citymaniris
+}  // namespace talkmaniris

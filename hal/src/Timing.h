@@ -12,7 +12,7 @@
 
 #include "IrLed.h"
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 // True when one pulse covers the whole exposure of the frame: [ts - margin, ts + skew + exp +
 // margin] (SENSOR_TIMESTAMP = start of exposure of the first row, measured on the phone).
@@ -26,4 +26,4 @@ bool frameDark(int64_t tsNs, int64_t skewNs, int64_t exposureNs,
 int64_t nextTarget(int64_t lastTsNs, int64_t frameDurationNs, int64_t marginNs, int64_t nowNs,
                    int64_t previousTargetNs, int period, int64_t earliestOnNs);
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

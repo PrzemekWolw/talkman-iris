@@ -1,2 +1,2 @@
-/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.face-service\.cityman  u:object_r:hal_face_cityman_iris_exec:s0
-/data/vendor/iris(/.*)?                                                                u:object_r:cityman_iris_data_file:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.face-service\.talkman  u:object_r:hal_face_talkman_iris_exec:s0
+/data/vendor/iris(/.*)?                                                                u:object_r:talkman_iris_data_file:s0

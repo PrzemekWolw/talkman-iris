@@ -10,7 +10,7 @@
 #include "Config.h"
 #include "Timing.h"
 
-using namespace cityman::iris;
+using namespace talkman::iris;
 
 namespace {
 int failures = 0;

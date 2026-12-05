@@ -5,7 +5,7 @@
 
 #include "iris_internal.h"
 
-namespace citymaniris {
+namespace talkmaniris {
 
 namespace {
 
@@ -326,4 +326,4 @@ float Contour::max_radius() const {
     return m;
 }
 
-}  // namespace citymaniris
+}  // namespace talkmaniris

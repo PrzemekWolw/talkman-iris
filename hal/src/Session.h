@@ -35,11 +35,11 @@ using aidl::android::hardware::common::NativeHandle;
 
 // Resources shared by every session of the process (one IR LED, one camera, one engine).
 struct IrisContext {
-    std::unique_ptr<cityman::iris::IrLed> led;
-    cityman::iris::Sealer sealer;
+    std::unique_ptr<talkman::iris::IrLed> led;
+    talkman::iris::Sealer sealer;
     iris_engine* engine = nullptr;
     iris_context* engineContext = nullptr;  // engine buffers, used under captureLock
-    cityman::iris::CpuBoost boost;           // used under captureLock
+    talkman::iris::CpuBoost boost;           // used under captureLock
     std::mutex captureLock;  // one camera operation at a time
 };
 
@@ -101,8 +101,8 @@ class Session : public BnSession {
     void doEnroll(uint64_t opId, const keymaster::HardwareAuthToken& hat,
                   const std::vector<Feature>& features, std::shared_ptr<ANativeWindow> preview);
     void doAuthenticate(uint64_t opId, int64_t operationId);
-    bool checkLockout(cityman::iris::TemplateStore& store, cityman::iris::UserState& state);
-    void recordFailure(cityman::iris::TemplateStore& store, cityman::iris::UserState& state);
+    bool checkLockout(talkman::iris::TemplateStore& store, talkman::iris::UserState& state);
+    void recordFailure(talkman::iris::TemplateStore& store, talkman::iris::UserState& state);
 
     void sendEnrollFrame(AcquiredInfo info, int32_t vendorCode, EnrollmentStage stage);
     void sendAuthFrame(AcquiredInfo info, int32_t vendorCode);
@@ -122,7 +122,7 @@ class Session : public BnSession {
     uint64_t mNextOpId = 1;
     uint64_t mCurrentOp = 0;
     std::set<uint64_t> mCancelled;
-    cityman::iris::IrisCapture* mCapture = nullptr;  // running capture, for cancel
+    talkman::iris::IrisCapture* mCapture = nullptr;  // running capture, for cancel
 
     struct Challenge {
         int64_t value;

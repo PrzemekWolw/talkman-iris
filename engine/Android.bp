@@ -1,8 +1,8 @@
-// cityman iris recognition engine (vendor). Not built yet: written for the cityman LineageOS 23
+// talkman iris recognition engine (vendor). Not built yet: written for the talkman LineageOS 23
 // tree, verified only with the host CMake build.
 
 cc_defaults {
-    name: "libcitymaniris_engine_defaults",
+    name: "libtalkmaniris_engine_defaults",
     vendor: true,
     srcs: [
         "src/image.cpp",
@@ -23,33 +23,33 @@ cc_defaults {
 }
 
 cc_library_shared {
-    name: "libcitymaniris_engine",
-    defaults: ["libcitymaniris_engine_defaults"],
+    name: "libtalkmaniris_engine",
+    defaults: ["libtalkmaniris_engine_defaults"],
     // export only the C API (iris_*)
-    version_script: "libcitymaniris_engine.map.txt",
+    version_script: "libtalkmaniris_engine.map.txt",
 }
 
 cc_library_static {
-    name: "libcitymaniris_engine_static",
-    defaults: ["libcitymaniris_engine_defaults"],
+    name: "libtalkmaniris_engine_static",
+    defaults: ["libtalkmaniris_engine_defaults"],
 }
 
 // Optional tools (not in PRODUCT_PACKAGES by default).
 cc_binary {
-    name: "citymaniris_cli",
+    name: "talkmaniris_cli",
     vendor: true,
     srcs: ["tools/iris_cli.cpp"],
     local_include_dirs: ["src"],
-    static_libs: ["libcitymaniris_engine_static"],
+    static_libs: ["libtalkmaniris_engine_static"],
     cflags: ["-Wall", "-Wextra"],
 }
 
 cc_test {
-    name: "citymaniris_engine_tests",
+    name: "talkmaniris_engine_tests",
     vendor: true,
     gtest: false,
     srcs: ["tests/unit_tests.cpp"],
     local_include_dirs: ["src"],
-    static_libs: ["libcitymaniris_engine_static"],
+    static_libs: ["libtalkmaniris_engine_static"],
     cflags: ["-Wall", "-Wextra"],
 }

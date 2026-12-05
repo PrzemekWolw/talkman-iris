@@ -5,7 +5,7 @@
  * Structure follows the AOSP example face HAL (hardware/interfaces/biometrics/face/aidl/default):
  * one worker thread per session runs the operations, binder calls only queue them.
  */
-#define LOG_TAG "cityman.iris.session"
+#define LOG_TAG "talkman.iris.session"
 
 #include "Session.h"
 
@@ -23,7 +23,7 @@
 
 namespace aidl::android::hardware::biometrics::face {
 
-using namespace ::cityman::iris;
+using namespace ::talkman::iris;
 
 namespace {
 

@@ -1,9 +1,9 @@
-# cityman-iris engine
+# talkman-iris engine
 
-Motore di riconoscimento dell'iride per lo scanner IR del Lumia 950 XL (cityman): camera Toshiba
+Motore di riconoscimento dell'iride per lo scanner IR del Lumia 950 XL (talkman): camera Toshiba
 `0x0861`, 1920×1088 RAW10 monocromatica, LED 850 nm sul canale 0 del flash PMI8994 (contesto in
-`Android 950 XL/IRIS-CITYMAN-2026-11-06.md`). C++17 senza dipendenze esterne. Compila come libreria
-vendor Android (`libcitymaniris_engine`) e su host con g++ o clang.
+`Android 950 XL/IRIS-TALKMAN-2026-11-06.md`). C++17 senza dipendenze esterne. Compila come libreria
+vendor Android (`libtalkmaniris_engine`) e su host con g++ o clang.
 
 **Stato (6/11/2026).**
 - Libreria, API C, test unitari, CLI e `Android.bp` sono pronti. Su host il motore compila senza
@@ -27,7 +27,7 @@ vendor Android (`libcitymaniris_engine`) e su host con g++ o clang.
 | `src/iris_api.cpp` | pipeline, cancelli di qualità, match/verify/enroll, serializzazione |
 | `tests/unit_tests.cpp` | test host (82 controlli) e tempi |
 | `tools/iris_cli.cpp` | CLI per catture reali (extract, match, enroll, overlay di debug) |
-| `CMakeLists.txt`, `Android.bp`, `libcitymaniris_engine.map.txt` | build host e vendor; esporta solo `iris_*` |
+| `CMakeLists.txt`, `Android.bp`, `libtalkmaniris_engine.map.txt` | build host e vendor; esporta solo `iris_*` |
 
 ## API
 
@@ -180,14 +180,14 @@ diametro di 100 px e buono uno ≥150 px.
 ## Build
 
 ```sh
-CM=/home/lorenzo/Documenti/Projects/Jail/android-cityman/los23/prebuilts/cmake/linux-x86/bin/cmake
+CM=/home/lorenzo/Documenti/Projects/Jail/android-talkman/los23/prebuilts/cmake/linux-x86/bin/cmake
 $CM -S engine -B /tmp/iris-build -DCMAKE_CXX_COMPILER=clang++
 $CM --build /tmp/iris-build -j8 && /tmp/iris-build/iris_unit_tests
 ```
 
-Android: `engine/Android.bp` definisce `libcitymaniris_engine` (cc_library_shared, vendor, header
-esportati da `include/`, solo simboli `iris_*`), più `libcitymaniris_engine_static`,
-`citymaniris_cli` e `citymaniris_engine_tests` (non in `PRODUCT_PACKAGES`). **Non compilato in AOSP.**
+Android: `engine/Android.bp` definisce `libtalkmaniris_engine` (cc_library_shared, vendor, header
+esportati da `include/`, solo simboli `iris_*`), più `libtalkmaniris_engine_static`,
+`talkmaniris_cli` e `talkmaniris_engine_tests` (non in `PRODUCT_PACKAGES`). **Non compilato in AOSP.**
 
 ## CLI
 
@@ -400,5 +400,5 @@ Il codice è scritto da zero e nessun sorgente esterno è stato copiato o consul
 
   Restano utili per confrontare FAR e FRR su PC.
 - ISO/IEC 19794-6 e 29794-6: requisiti di risoluzione e qualità dell'immagine dell'iride.
-- Hardware e contesto: report `IRIS-CITYMAN-2026-11-06.md`, con i crediti per driver, DCC e DSDT
+- Hardware e contesto: report `IRIS-TALKMAN-2026-11-06.md`, con i crediti per driver, DCC e DSDT
   (Android4Lumia950, LumiaWoA, TechInsights).

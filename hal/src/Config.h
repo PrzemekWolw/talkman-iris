@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 giannoccarol
  * SPDX-License-Identifier: Apache-2.0
  *
- * Fixed limits and tunables of the cityman iris face HAL.
+ * Fixed limits and tunables of the talkman iris face HAL.
  *
  * Everything that protects the user's eyes or the LED is a constexpr here and is NOT
  * overridable at runtime: properties can only move a value inside these bounds.
@@ -11,7 +11,7 @@
 
 #include <cstdint>
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 // ---------------------------------------------------------------------------------------------
 // IR illuminator (PMI8994 flash block, channel 0 in torch mode: /sys/class/leds/led:torch_0).
@@ -19,7 +19,7 @@ namespace cityman::iris {
 // Reference: the Windows driver qccamflashtertiary8994.sys only accepted LED module 7 at four
 // power levels (codes 0x0A/0x0F/0x17/0x16, about 140/200/300/290 mA at 12.5 mA per step) and
 // fixed pulse lengths of 10 ms (flash) or 70 ms (assist), with a heat-load/cooldown model whose
-// constants are unknown (IRIS-CITYMAN-2026-11-06.md section 1.4). We stay inside that envelope:
+// constants are unknown (IRIS-TALKMAN-2026-11-06.md section 1.4). We stay inside that envelope:
 // current never above the 200 mA level, pulses never longer than the 70 ms assist pulse, and an
 // explicit duty-cycle and per-minute budget of our own (the Windows cooldown values are unknown,
 // so ours are deliberately conservative).
@@ -71,7 +71,7 @@ inline constexpr float kLitMinGain = 1.25f;
 inline constexpr float kLitMinDelta = 4.0f;
 
 // ---------------------------------------------------------------------------------------------
-// Camera. The cityman camera HAL advertises the iris camera (ck71ir) with the SYSTEM_CAMERA
+// Camera. The talkman camera HAL advertises the iris camera (ck71ir) with the SYSTEM_CAMERA
 // capability: cameraserver hides it from apps and shows it to vendor clients of
 // android.frameworks.cameraservice.service such as this HAL. It also forces the mono effect.
 // ---------------------------------------------------------------------------------------------
@@ -123,4 +123,4 @@ inline constexpr const char* kDumpDir = "/data/vendor/iris/dump";
 // (system/vold/vold_prepare_subdirs.cpp) and labelled face_vendor_data_file.
 inline constexpr const char* kUserDirFormat = "/data/vendor_de/%d/facedata";
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

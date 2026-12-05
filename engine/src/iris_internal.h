@@ -1,4 +1,4 @@
-// Internal C++ interfaces of the cityman-iris engine. Not installed, not ABI-stable.
+// Internal C++ interfaces of the talkman-iris engine. Not installed, not ABI-stable.
 #pragma once
 
 #include <algorithm>
@@ -9,7 +9,7 @@
 
 #include "iris_engine.h"
 
-namespace citymaniris {
+namespace talkmaniris {
 
 // ---------------------------------------------------------------- images
 
@@ -234,26 +234,26 @@ struct Fft {
     void run(std::complex<float> *data, bool inverse) const;
 };
 
-}  // namespace citymaniris
+}  // namespace talkmaniris
 
 struct iris_template {
-    citymaniris::Layout layout;
+    talkmaniris::Layout layout;
     uint32_t flags = 0;
-    std::vector<citymaniris::Code> codes;
+    std::vector<talkmaniris::Code> codes;
 };
 
 struct iris_context {
-    citymaniris::Scratch scratch;
+    talkmaniris::Scratch scratch;
 };
 
 struct iris_engine {
     iris_config cfg;
-    citymaniris::Layout layout;
-    citymaniris::Fft fft;
+    talkmaniris::Layout layout;
+    talkmaniris::Fft fft;
     std::vector<float> gabor[2];  // frequency responses, norm_cols each
 };
 
-namespace citymaniris {
+namespace talkmaniris {
 
 iris_status extract(const iris_engine &eng, const iris_image &img, iris_template **out,
                     iris_quality *q, ExtractDebug *dbg);
@@ -276,4 +276,4 @@ struct PairScore {
 PairScore compare_codes(const iris_engine &eng, const Code &a, const Code &b);
 uint32_t compute_encoder_id(const iris_config &c);
 
-}  // namespace citymaniris
+}  // namespace talkmaniris

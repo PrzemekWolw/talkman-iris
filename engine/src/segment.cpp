@@ -15,7 +15,7 @@
 
 #include "iris_internal.h"
 
-namespace citymaniris {
+namespace talkmaniris {
 
 namespace {
 
@@ -968,4 +968,4 @@ size_t segment(const iris_engine &eng, Scratch &sc, const Hint *hint, iris_statu
     return sc.ncands;
 }
 
-}  // namespace citymaniris
+}  // namespace talkmaniris

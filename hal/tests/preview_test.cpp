@@ -15,7 +15,7 @@
 
 #include "Preview.h"
 
-using namespace cityman::iris;
+using namespace talkman::iris;
 
 namespace {
 

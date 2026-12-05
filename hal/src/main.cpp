@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 giannoccarol
  * SPDX-License-Identifier: Apache-2.0
  */
-#define LOG_TAG "cityman.iris"
+#define LOG_TAG "talkman.iris"
 
 #include <android-base/logging.h>
 #include <android/binder_manager.h>

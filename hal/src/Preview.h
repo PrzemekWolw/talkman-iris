@@ -10,7 +10,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 struct PreviewEye {
     bool found = false;  // the engine found a pupil/iris in this half
@@ -69,4 +69,4 @@ class PreviewRenderer {
     float mLo = -1, mHi = -1;
 };
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

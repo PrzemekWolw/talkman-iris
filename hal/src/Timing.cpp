@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <climits>
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 namespace {
 constexpr int64_t kMsNs = 1000000LL;
@@ -44,4 +44,4 @@ int64_t nextTarget(int64_t lastTs, int64_t fd, int64_t margin, int64_t now, int6
     return lastTs + m * fd;
 }
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris

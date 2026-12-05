@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 giannoccarol
  * SPDX-License-Identifier: Apache-2.0
  */
-#define LOG_TAG "cityman.iris.boost"
+#define LOG_TAG "talkman.iris.boost"
 
 #include "CpuBoost.h"
 
@@ -22,7 +22,7 @@
 
 #include "Config.h"
 
-namespace cityman::iris {
+namespace talkman::iris {
 
 namespace {
 
@@ -30,7 +30,7 @@ constexpr const char* kMinCpusPath = "/sys/devices/system/cpu/cpu4/core_ctl/min_
 constexpr const char* kSavedProp = "vendor.iris.saved_min_cpus";
 constexpr int kBigMinCpus = 2;
 constexpr int kFirstBigCpu = 4, kLastBigCpu = 7, kLastCpu = 7;
-// MSM8994 perfd opcode (old mpctl encoding, as in the cityman power HAL): CPU4 cluster minimum
+// MSM8994 perfd opcode (old mpctl encoding, as in the talkman power HAL): CPU4 cluster minimum
 // frequency, VV in 100 MHz units, perfd picks the next table frequency (1248 MHz).
 constexpr int kBigMinFreq1248 = 0x1F0C;
 
@@ -145,4 +145,4 @@ void CpuBoost::end() {
     }
 }
 
-}  // namespace cityman::iris
+}  // namespace talkman::iris
