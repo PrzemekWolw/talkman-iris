@@ -1,7 +1,7 @@
 # talkman iris face HAL
 
 `android.hardware.biometrics.face-service.talkman` implements `android.hardware.biometrics.face`
-**V4** (`IFace/default`, NDK backend) for the Lumia 950 XL ("talkman"). Android has no iris
+**V4** (`IFace/default`, NDK backend) for the Lumia 950 ("talkman"). Android has no iris
 biometric interface any more, so the iris scanner is presented as a **weak (class 2) IR face
 sensor**: Settings offers "Face unlock", the lock screen uses it; it cannot unlock keystore keys
 (no payments, no banking apps).

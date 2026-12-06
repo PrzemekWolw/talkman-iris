@@ -1,6 +1,6 @@
 # talkman-iris
 
-Iris unlock for the Microsoft Lumia 950 XL ("talkman") running LineageOS 23.2 (Android 16).
+Iris unlock for the Microsoft Lumia 950 ("talkman") running LineageOS 23.2 (Android 16).
 
 Android has no iris biometric anymore, so the iris scanner is exposed as a **weak (class 2) IR face
 sensor**: it unlocks the phone, but apps that need strong biometrics (banking, payments, keystore
@@ -16,7 +16,7 @@ tree.
 ## Build
 
 In the talkman LineageOS 23 tree this repository is `vendor/talkman-iris`
-([manifest](https://github.com/giannoccarol/talkman-manifests/tree/lineage-23-talkman/lineageos-23)).
+([manifest](https://github.com/PrzemekWolw/talkman-manifests/tree/lineage-23.2-talkman/lineageos-23)).
 `TALKMAN_CAMERA_IRIS=true` (with the private iris camera calibration, see the device tree
 `camera-sensors/ck71ir`) adds the service, the face feature and the sepolicy.
 
@@ -37,7 +37,7 @@ the match threshold and the preview orientation are still to be validated on the
 
 - J. Daugman's iris recognition methods and the other papers listed in [`engine/README.md`](engine/README.md).
 - Service structure after the AOSP example face HAL, `hardware/interfaces/biometrics/face/aidl/default`.
-- Camera and LED values from the reverse engineering of the Windows Phone drivers of the Lumia 950 XL,
+- Camera and LED values from the reverse engineering of the Windows Phone drivers of the Lumia 950,
   and the talkman kernel/device bring-up by Android4Lumia950 and its community (djokcho, EpicLPer,
   j0sh1x), hraj9258, archienz and LineageOS.
 

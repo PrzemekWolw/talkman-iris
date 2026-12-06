@@ -1,6 +1,6 @@
 # iris_grab
 
-Captures IR frames from the Lumia 950 XL iris camera (camera id 2, Toshiba 0x0861,
+Captures IR frames from the Lumia 950 iris camera (camera id 2, Toshiba 0x0861,
 1920x1088 RAW10) through the camera2 NDK, the path the iris HAL uses. It is a test tool and
 the way to collect real frames for the engine.
 

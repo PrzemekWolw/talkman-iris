@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// iris_grab: capture IR frames from the Lumia 950 XL iris camera through the camera2 NDK,
+// iris_grab: capture IR frames from the Lumia 950 iris camera through the camera2 NDK,
 // the same path the iris HAL uses, for tests and for feeding the recognition engine.
 //
 //   iris_grab [-c ID] [-n FRAMES] [-e EXPOSURE_US] [-i ISO] [-l LED_MA] [-w WARMUP]

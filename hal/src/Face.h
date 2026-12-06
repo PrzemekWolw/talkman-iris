@@ -13,7 +13,7 @@
 
 namespace aidl::android::hardware::biometrics::face {
 
-// IFace/default of the Lumia 950 XL: iris recognition (IR camera + IR LED) presented to the
+// IFace/default of the Lumia 950: iris recognition (IR camera + IR LED) presented to the
 // framework as a weak (class 2) IR face sensor.
 class Face : public BnFace {
   public:

@@ -1,5 +1,5 @@
 // talkman iris face HAL: android.hardware.biometrics.face V4 (IFace/default) backed by the
-// Lumia 950 XL iris camera, the PMI8994 IR emitter and libtalkmaniris_engine.
+// Lumia 950 iris camera, the PMI8994 IR emitter and libtalkmaniris_engine.
 
 cc_binary {
     name: "android.hardware.biometrics.face-service.talkman",

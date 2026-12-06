@@ -1,6 +1,6 @@
 # talkman-iris engine
 
-Motore di riconoscimento dell'iride per lo scanner IR del Lumia 950 XL (talkman): camera Toshiba
+Motore di riconoscimento dell'iride per lo scanner IR del Lumia 950 (talkman): camera Toshiba
 `0x0861`, 1920×1088 RAW10 monocromatica, LED 850 nm sul canale 0 del flash PMI8994 (contesto in
 `Android 950 XL/IRIS-TALKMAN-2026-11-06.md`). C++17 senza dipendenze esterne. Compila come libreria
 vendor Android (`libtalkmaniris_engine`) e su host con g++ o clang.
