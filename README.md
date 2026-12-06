@@ -30,8 +30,14 @@ In the talkman LineageOS 23 tree this repository is `vendor/talkman-iris`
 
 ## Status
 
-Streams and captures on the phone; the service builds. Enrollment and unlock with a real eye,
-the match threshold and the preview orientation are still to be validated on the phone.
+On the Lumia 950 (2026-12-06): the iris camera is probed, the face service registers with
+FaceService and opens camera id 2, and Settings offers Iris enrollment. Enrollment ends with
+`HW_UNAVAILABLE` ("no frame from the iris camera in 3000 ms"): the sensor streams on and CSID3
+is configured (`lane_assign 0x4`, PHY2 lanes 3/4 combo), but no MIPI packet arrives
+(`csid 3 irq 0x0 pkts 0`) and the VFE sees no SOF. The lane, settle and power settings are the
+ones documented in `camera-sensors/ck71ir` (device tree) as streaming earlier; the cause is not
+found yet. Enrollment and unlock with a real eye, the match threshold and the preview
+orientation are not validated.
 
 ## Credits
 
